@@ -1,0 +1,217 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    color: white;
+    overflow-x: hidden;
+
+    background-image: url("../_imagens/gatos.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body::before{
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+
+    z-index: -1;
+}
+
+.hero{
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+}
+
+.hero h1{
+    font-size: 75px;
+
+    color: #ff4fa3;
+
+    text-shadow: 0 0 25px #ff4fa3;
+
+    animation: pulse 2s infinite;
+}
+
+.hero p{
+    margin-top: 20px;
+
+    font-size: 24px;
+
+    max-width: 800px;
+
+    color: #ddd;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.05);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+
+}
+
+section{
+    padding: 80px 8%;
+}
+
+section h2{
+    font-size: 42px;
+
+    margin-bottom: 40px;
+
+    color: #ff77b7;
+
+    text-align: center;
+}
+
+/* GALERIA */
+
+.gallery{
+    display: flex;
+
+    gap: 20px;
+
+    overflow-x: auto;
+
+    padding: 20px;
+}
+
+.gallery::-webkit-scrollbar{
+    height: 8px;
+}
+
+.gallery::-webkit-scrollbar-thumb{
+    background: #ff4fa3;
+    border-radius: 20px;
+}
+
+.card{
+    position: relative;
+
+    min-width: 250px;
+    height: 320px;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition: 0.5s ease;
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.card img,
+.card video{
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+/* QUANDO CLICAR */
+
+.card.expanded{
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90vw;
+    height: 90vh;
+
+    z-index: 9999;
+
+    border-radius: 30px;
+
+    background: black;
+}
+
+.card.expanded img,
+.card.expanded video{
+    object-fit: contain;
+
+    background: black;
+}
+
+.card p{
+    display: none;
+}
+
+/* FINAL */
+
+.final{
+    text-align: center;
+
+    padding: 120px 20px;
+}
+
+.final h2{
+    font-size: 55px;
+
+    color: #ff4fa3;
+
+    margin-bottom: 25px;
+}
+
+.final p{
+    font-size: 24px;
+
+    color: #ddd;
+
+    max-width: 800px;
+
+    margin: auto;
+
+    line-height: 1.6;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size: 45px;
+    }
+
+    .hero p{
+        font-size: 18px;
+    }
+
+    section h2{
+        font-size: 32px;
+    }
+
+}
